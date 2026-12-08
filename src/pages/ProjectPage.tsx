@@ -43,7 +43,9 @@ export function ProjectPage() {
             </a>
           )}
         </div>
-        {project.privateRepo && <p className="project-meta">{t('project.private')}</p>}
+        {project.privateRepo && (
+          <p className="project-meta">{t(project.privateRepo === 'personal' ? 'project.privatePersonal' : 'project.private')}</p>
+        )}
         {d?.license && (
           <p className="project-meta">
             {t('project.license')}: {d.license}

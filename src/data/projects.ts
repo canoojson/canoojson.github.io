@@ -1,5 +1,7 @@
 import type { Lang } from '../i18n/ui'
 import { airpodsDetail } from './projects/airpods.ts'
+import { finanzasDetail } from './projects/finanzas.ts'
+import { finanzasIosDetail } from './projects/finanzas-ios.ts'
 import { reparaticDetail } from './projects/reparatic.ts'
 
 export type Localized = Record<Lang, string>
@@ -46,8 +48,8 @@ export interface Project {
   images: string[]
   /** 'contain' para iconos y logos que no deben recortarse */
   imageFit?: 'cover' | 'contain'
-  /** repositorio privado: la ficha no enlaza al código */
-  privateRepo?: boolean
+  /** repositorio privado: la ficha no enlaza al código ('personal': no es un proyecto comercial) */
+  privateRepo?: boolean | 'personal'
   detail?: ProjectDetail
 }
 
@@ -55,6 +57,34 @@ const raw = (repo: string, branch: string, path: string) =>
   `https://raw.githubusercontent.com/canoojson/${repo}/${branch}/${encodeURI(path)}`
 
 export const projects: Project[] = [
+  {
+    slug: 'finanzas',
+    name: 'Finanzas',
+    repo: 'finanzas',
+    tech: ['TypeScript', 'Preact', 'Vite', 'Hono', 'Cloudflare Workers', 'D1', 'PWA', 'Web Push'],
+    summary: {
+      es: 'PWA de finanzas personales autoalojada: cuentas y tarjetas, recurrentes, financiaciones, presupuestos, objetivos de ahorro, previsión del mes y avisos push.',
+      val: 'PWA de finances personals autoallotjada: comptes i targetes, recurrents, finançaments, pressupostos, objectius d’estalvi, previsió del mes i avisos push.',
+      en: 'Self-hosted personal finance PWA: accounts and cards, recurring payments, loans, budgets, savings goals, a monthly forecast and push alerts.',
+    },
+    images: ['/projects/finanzas/portada.webp'],
+    privateRepo: 'personal',
+    detail: finanzasDetail,
+  },
+  {
+    slug: 'finanzas-ios',
+    name: 'Finanzas para iOS',
+    repo: 'finanzas-ios',
+    tech: ['Swift', 'SwiftUI', 'SwiftData', 'WidgetKit', 'App Intents', 'XcodeGen'],
+    summary: {
+      es: 'La versión nativa de Finanzas para iPhone: funciona sin conexión, sincroniza con el servidor, y tiene widgets y pagos de Cartera apuntados solos con Atajos.',
+      val: 'La versió nativa de Finanzas per a iPhone: funciona sense connexió, sincronitza amb el servidor, i té widgets i pagaments de Cartera apuntats sols amb Dreceres.',
+      en: 'The native iPhone version of Finanzas: works offline, syncs with the server, and has widgets and Wallet payments logged automatically with Shortcuts.',
+    },
+    images: ['/projects/finanzas-ios/portada.webp'],
+    privateRepo: 'personal',
+    detail: finanzasIosDetail,
+  },
   {
     slug: 'airpods-linux',
     name: 'AirPods PopUp on Arch Linux',
