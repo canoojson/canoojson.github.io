@@ -1,7 +1,6 @@
 import type { Lang } from '../i18n/ui'
 import { airpodsDetail } from './projects/airpods.ts'
 import { finanzasDetail } from './projects/finanzas.ts'
-import { finanzasIosDetail } from './projects/finanzas-ios.ts'
 import { reparaticDetail } from './projects/reparatic.ts'
 
 export type Localized = Record<Lang, string>
@@ -30,6 +29,8 @@ export interface ProjectDetail {
   demos?: Demo[]
   features?: { title: Localized; text: Localized }[]
   screenshots?: Media[]
+  /** capturas en grupos con título (p. ej. una plataforma por grupo); se muestran después de screenshots */
+  galleries?: { title: Localized; items: Media[] }[]
   options?: { title: Localized; items: { label: Localized; text: Localized }[] }
   commands?: { title: Localized; lines: { code: string; text: Localized }[] }
   /** command: una sola orden para copiar; steps: pasos numerados cuando la instalación no es un comando */
@@ -61,29 +62,15 @@ export const projects: Project[] = [
     slug: 'finanzas',
     name: 'Finanzas',
     repo: 'finanzas',
-    tech: ['TypeScript', 'Preact', 'Vite', 'Hono', 'Cloudflare Workers', 'D1', 'PWA', 'Web Push'],
+    tech: ['TypeScript', 'Preact', 'Hono', 'Cloudflare Workers', 'D1', 'PWA', 'Swift', 'SwiftUI', 'SwiftData', 'WidgetKit'],
     summary: {
-      es: 'PWA de finanzas personales autoalojada: cuentas y tarjetas, recurrentes, financiaciones, presupuestos, objetivos de ahorro, previsión del mes y avisos push.',
-      val: 'PWA de finances personals autoallotjada: comptes i targetes, recurrents, finançaments, pressupostos, objectius d’estalvi, previsió del mes i avisos push.',
-      en: 'Self-hosted personal finance PWA: accounts and cards, recurring payments, loans, budgets, savings goals, a monthly forecast and push alerts.',
+      es: 'Finanzas personales en la web (PWA) y en una app nativa para iPhone que se sincronizan: cuentas y tarjetas, recurrentes, financiaciones, presupuestos, ahorro y previsión del mes.',
+      val: 'Finances personals en la web (PWA) i en una aplicació nativa per a iPhone que se sincronitzen: comptes i targetes, recurrents, finançaments, pressupostos, estalvi i previsió del mes.',
+      en: 'Personal finance on the web (a PWA) and in a native iPhone app that stay in sync: accounts and cards, recurring payments, loans, budgets, savings and a monthly forecast.',
     },
     images: ['/projects/finanzas/portada.webp'],
     privateRepo: 'personal',
     detail: finanzasDetail,
-  },
-  {
-    slug: 'finanzas-ios',
-    name: 'Finanzas para iOS',
-    repo: 'finanzas-ios',
-    tech: ['Swift', 'SwiftUI', 'SwiftData', 'WidgetKit', 'App Intents', 'XcodeGen'],
-    summary: {
-      es: 'La versión nativa de Finanzas para iPhone: funciona sin conexión, sincroniza con el servidor, y tiene widgets y pagos de Cartera apuntados solos con Atajos.',
-      val: 'La versió nativa de Finanzas per a iPhone: funciona sense connexió, sincronitza amb el servidor, i té widgets i pagaments de Cartera apuntats sols amb Dreceres.',
-      en: 'The native iPhone version of Finanzas: works offline, syncs with the server, and has widgets and Wallet payments logged automatically with Shortcuts.',
-    },
-    images: ['/projects/finanzas-ios/portada.webp'],
-    privateRepo: 'personal',
-    detail: finanzasIosDetail,
   },
   {
     slug: 'airpods-linux',

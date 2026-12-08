@@ -657,6 +657,8 @@ a:hover { color: var(--accent-hover); }
 .features h3 { font-size: 1rem; margin-bottom: 0.35rem; color: var(--accent); }
 .features p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
+.gallery-group + .gallery-group { margin-top: 2.5rem; }
+.gallery-group .label { margin: 0 0 1rem; }
 .shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
 .shots li { display: flex; flex-direction: column; gap: 0.5rem; }
 .shots button {

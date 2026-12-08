@@ -90,10 +90,16 @@ export function ProjectPage() {
         </section>
       )}
 
-      {d?.screenshots && (
+      {(d?.screenshots || d?.galleries) && (
         <section className="section">
           <h2>{t('project.gallery')}</h2>
-          <Gallery items={d.screenshots} />
+          {d.screenshots && <Gallery items={d.screenshots} />}
+          {d.galleries?.map((g) => (
+            <div key={g.title.es} className="gallery-group">
+              <h3 className="label">{g.title[lang]}</h3>
+              <Gallery items={g.items} />
+            </div>
+          ))}
         </section>
       )}
 
