@@ -1,6 +1,7 @@
 import type { Lang } from '../i18n/ui'
 import { airpodsDetail } from './projects/airpods.ts'
 import { finanzasDetail } from './projects/finanzas.ts'
+import { mouteDetail } from './projects/moute.ts'
 import { reparaticDetail } from './projects/reparatic.ts'
 
 export type Localized = Record<Lang, string>
@@ -51,6 +52,8 @@ export interface Project {
   imageFit?: 'cover' | 'contain'
   /** repositorio privado: la ficha no enlaza al código ('personal': no es un proyecto comercial) */
   privateRepo?: boolean | 'personal'
+  /** web pública del proyecto: la ficha muestra un botón para abrirla */
+  url?: string
   detail?: ProjectDetail
 }
 
@@ -71,6 +74,21 @@ export const projects: Project[] = [
     images: ['/projects/finanzas/portada.webp'],
     privateRepo: 'personal',
     detail: finanzasDetail,
+  },
+  {
+    slug: 'moute',
+    name: 'Mou-te',
+    repo: 'moute',
+    tech: ['TypeScript', 'Preact', 'MapLibre', 'Hono', 'GTFS', 'RAPTOR', 'Web Workers', 'PWA', 'Vitest'],
+    summary: {
+      es: 'El transporte público de València en una sola app: EMT, Metrovalencia y MetroBus con tiempo real, vehículos en el mapa, avisos y un planificador puerta a puerta que funciona sin conexión.',
+      val: "El transport públic de València en una sola aplicació: EMT, Metrovalencia i MetroBus amb temps real, vehicles en el mapa, avisos i un planificador porta a porta que funciona sense connexió.",
+      en: "València's public transport in one app: EMT, Metrovalencia and MetroBus with live times, vehicles on the map, alerts and a door-to-door planner that works offline.",
+    },
+    images: ['/projects/moute/portada.webp'],
+    privateRepo: 'personal',
+    url: 'https://moute.canoojson.dev',
+    detail: mouteDetail,
   },
   {
     slug: 'airpods-linux',

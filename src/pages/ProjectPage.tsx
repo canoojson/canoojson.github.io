@@ -32,6 +32,11 @@ export function ProjectPage() {
           ))}
         </ul>
         <div className="hero-actions">
+          {project.url && (
+            <a href={project.url} target="_blank" rel="noreferrer" className="button button-primary">
+              {t('project.open')} ↗
+            </a>
+          )}
           {!project.privateRepo && (
             <a href={`https://github.com/canoojson/${project.repo}`} target="_blank" rel="noreferrer" className="button button-primary">
               {t('project.repo')}
