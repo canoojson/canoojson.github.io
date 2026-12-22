@@ -1,7 +1,7 @@
 /**
  * Color de acento de la web a partir de la portada de la canción.
  * Conserva el tono de la portada y ajusta la luminosidad hasta tener un contraste
- * mínimo de 4,5:1 (WCAG AA) con el fondo y con el texto del botón principal.
+ * mínimo de 4,5:1 (WCAG AA) con el fondo (ya iluminado por la canción) y con el texto del botón principal.
  * Si la portada es casi gris, o no hay canción, se vuelve al rojo de siempre (el CSS).
  */
 
@@ -13,6 +13,10 @@ const PROPS = ['--accent', '--accent-hover', '--accent-soft'] as const
 const BG = { light: [255, 255, 255], dark: [11, 11, 13] } as const
 
 type RGB = readonly [number, number, number]
+
+// parte de color de la portada en el punto más iluminado: --glow de .snap-about en index.css
+const LIGHT = { light: 0.26, dark: 0.42 } as const
+const mix = (a: RGB, b: RGB, t: number) => a.map((c, i) => c + (b[i] - c) * t) as unknown as RGB
 
 const luminance = ([r, g, b]: RGB) => {
   const lin = (c: number) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)
@@ -59,7 +63,8 @@ function apply() {
   const [h, s0] = hsl
   // algo más de saturación para que el acento no quede apagado
   const s = Math.min(0.9, Math.max(0.6, s0))
-  const bg = BG[theme]
+  // el fondo real lleva la luz de la canción: se contrasta con él, no con el liso
+  const bg = mix(BG[theme], lastCover!, LIGHT[theme])
 
   // claro: se oscurece hasta contrastar con el fondo blanco (y con el texto blanco del botón);
   // oscuro: se aclara hasta contrastar con el fondo casi negro (y con el texto oscuro del botón)

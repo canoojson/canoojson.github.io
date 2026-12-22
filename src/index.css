@@ -290,40 +290,48 @@ a:hover { color: var(--accent-hover); }
 @media (max-width: 720px) { .about { grid-template-columns: 1fr; gap: 1.5rem; } }
 
 
-/* ---------- Música: banner y tinte de Sobre mí ---------- */
+/* ---------- Música: banner y luz de la página ---------- */
 /*
  * Luz con el color de la portada, que sale del banner de la canción (al final de Sobre mí):
- * máxima detrás del banner, sube por toda la sección cada vez más tenue hasta asomar por la
- * parte baja de Inicio (invita a bajar) y se difumina al entrar en Proyectos.
+ * máxima en el banner, llega a los dos lados de la pantalla y pierde fuerza con la distancia hasta
+ * apagarse del todo: hacia arriba, dentro de Inicio; hacia abajo, dentro de Proyectos.
  * --light-x / --light-y: centro del banner, los pone AboutSection.
- * La capa empieza 60svh por encima de la sección y acaba 40svh por debajo.
+ * La capa empieza 80svh por encima de la sección y acaba 120svh por debajo.
  */
 .snap-about { position: relative; }
 .snap-about::before {
   --glow: color-mix(in srgb, var(--music-tint, transparent) 26%, transparent);
-  --cx: var(--light-x, 30%);
-  --cy: calc(var(--light-y, 100%) + 60svh);
+  --cy: calc(var(--light-y, 100%) + 80svh);
   content: '';
   position: absolute;
-  top: -60svh;
-  bottom: -40svh;
+  top: -80svh;
+  bottom: -120svh;
   /* 100vw incluye la barra de scroll: --scrollbar (main.tsx) la descuenta */
   left: calc(50% - 50vw + var(--scrollbar, 0px) / 2);
   right: calc(50% - 50vw + var(--scrollbar, 0px) / 2);
   z-index: -1;
   pointer-events: none;
-  /* una sola elipse centrada en el banner cuyo radio vertical llega hasta arriba de la capa */
+  /* el radio horizontal es mucho mayor que la pantalla: el lado contrario al banner no se queda a oscuras */
   background: radial-gradient(
-    75vw var(--cy) at var(--cx) var(--cy),
+    170vw var(--cy) at var(--light-x, 30%) var(--cy),
     var(--glow) 0%,
-    color-mix(in srgb, var(--glow) 78%, transparent) 25%,
-    color-mix(in srgb, var(--glow) 52%, transparent) 55%,
-    color-mix(in srgb, var(--glow) 32%, transparent) 80%,
-    color-mix(in srgb, var(--glow) 14%, transparent) 93%,
+    color-mix(in srgb, var(--glow) 88%, transparent) 15%,
+    color-mix(in srgb, var(--glow) 68%, transparent) 35%,
+    color-mix(in srgb, var(--glow) 42%, transparent) 58%,
+    color-mix(in srgb, var(--glow) 18%, transparent) 80%,
+    color-mix(in srgb, var(--glow) 5%, transparent) 93%,
     transparent 100%
   );
-  /* por debajo del banner se apaga antes, para fundirse con Proyectos sin corte */
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 40svh), transparent 100%);
+  /* por debajo del banner hay menos recorrido: se apaga antes, también poco a poco */
+  mask-image: linear-gradient(
+    to top,
+    transparent 0,
+    rgb(0 0 0 / 0.08) 20svh,
+    rgb(0 0 0 / 0.3) 50svh,
+    rgb(0 0 0 / 0.62) 85svh,
+    rgb(0 0 0 / 0.9) 120svh,
+    #000 145svh
+  );
   opacity: 0;
   transition: opacity 1.2s ease;
 }
