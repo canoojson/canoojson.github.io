@@ -15,13 +15,24 @@ export function Games() {
         )}
       </div>
       <ul className="game-grid">
-        {games.map((g) => (
-          <li key={g.appId}>
-            <a href={steamStore(g.appId)} target="_blank" rel="noreferrer" title={g.name}>
-              <img src={g.image} alt={g.name} loading="lazy" width={460} height={215} />
-            </a>
-          </li>
-        ))}
+        {games.map((g) =>
+          'pair' in g ? (
+            <li key={g.pair[0].appId} className="game-pair">
+              {g.pair.map((half) => (
+                <a key={half.appId} href={steamStore(half.appId)} target="_blank" rel="noreferrer" title={half.name} aria-label={half.name}>
+                  <img className="game-art" src={half.image} alt="" loading="lazy" style={{ objectPosition: half.focus }} />
+                  <img className="game-logo" src={half.logo} alt="" loading="lazy" />
+                </a>
+              ))}
+            </li>
+          ) : (
+            <li key={g.appId}>
+              <a href={steamStore(g.appId)} target="_blank" rel="noreferrer" title={g.name}>
+                <img src={g.image} alt={g.name} loading="lazy" width={460} height={215} />
+              </a>
+            </li>
+          ),
+        )}
       </ul>
     </div>
   )
