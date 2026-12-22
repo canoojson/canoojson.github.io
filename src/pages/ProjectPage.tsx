@@ -34,7 +34,7 @@ export function ProjectPage() {
         <div className="hero-actions">
           {project.url && (
             <a href={project.url} target="_blank" rel="noreferrer" className="button button-primary">
-              {t('project.open')} ↗
+              {t(project.isWebsite ? 'project.openWeb' : 'project.open')} ↗
             </a>
           )}
           {!project.privateRepo && (

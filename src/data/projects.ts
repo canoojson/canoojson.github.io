@@ -3,6 +3,7 @@ import { airpodsDetail } from './projects/airpods.ts'
 import { finanzasDetail } from './projects/finanzas.ts'
 import { mouteDetail } from './projects/moute.ts'
 import { reparaticDetail } from './projects/reparatic.ts'
+import { webScoutsDetail } from './projects/webScouts.ts'
 
 export type Localized = Record<Lang, string>
 
@@ -54,6 +55,8 @@ export interface Project {
   privateRepo?: boolean | 'personal'
   /** web pública del proyecto: la ficha muestra un botón para abrirla */
   url?: string
+  /** es una web y no una app: el botón dice «Abrir la web» */
+  isWebsite?: boolean
   detail?: ProjectDetail
 }
 
@@ -121,14 +124,16 @@ export const projects: Project[] = [
     slug: 'web-scouts',
     name: 'Web Scouts Impeesa 243',
     repo: 'Web-Scouts',
-    tech: ['HTML', 'CSS', 'JavaScript'],
+    tech: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'SQLite', 'Cloudflare Tunnel', 'LibreOffice'],
     summary: {
-      es: 'Web del grupo scout Impeesa 243 de Burjassot: galería, inscripciones, login con roles y calendario.',
-      val: "Web del grup scout Impeesa 243 de Burjassot: galeria, inscripcions, inici de sessió amb rols i calendari.",
-      en: 'Website for the Impeesa 243 scout group in Burjassot: gallery, sign-ups, role-based login and calendar.',
+      es: 'La web del grupo scout Impeesa 243 de Burjassot: actividades y fotos que publica el propio grupo, cuentas con roles y un editor de fichas de actividad que genera el Word y el PDF.',
+      val: "La web del grup scout Impeesa 243 de Burjassot: activitats i fotos que publica el mateix grup, comptes amb rols i un editor de fitxes d'activitat que genera el Word i el PDF.",
+      en: 'The website of the Impeesa 243 scout group in Burjassot: activities and photos published by the group itself, role-based accounts and an activity sheet editor that generates Word and PDF files.',
     },
-    images: [raw('Web-Scouts', 'main', 'img/imagenEncabezado.png')],
-    imageFit: 'contain',
+    images: ['/projects/web-scouts/portada.webp'],
+    url: 'https://impeesa243.org',
+    isWebsite: true,
+    detail: webScoutsDetail,
   },
   {
     slug: 'administracion-baloncesto',
