@@ -18,17 +18,33 @@ export const asistenteDetail: ProjectDetail = {
     {
       title: { es: 'Todo en el Mac', val: 'Tot en el Mac', en: 'Everything on the Mac' },
       text: {
-        es: 'Transcribe, piensa y habla en el propio equipo: ni la voz ni las peticiones pasan por un servidor de IA. Solo sale a internet para lo que lo necesita, como el tiempo, las noticias o los mapas.',
-        val: 'Transcriu, pensa i parla en el mateix equip: ni la veu ni les peticions passen per un servidor d’IA. Només ix a internet per al que ho necessita, com l’oratge, les notícies o els mapes.',
-        en: 'It transcribes, thinks and speaks on the machine itself: neither your voice nor your requests go through an AI server. It only goes online when needed, such as for weather, news or maps.',
+        es: 'Transcribe, piensa y habla en el propio equipo: ni la voz ni las peticiones pasan por un servidor de IA. Solo sale a internet para lo que lo necesita, como el tiempo, los mapas o las búsquedas.',
+        val: 'Transcriu, pensa i parla en el mateix equip: ni la veu ni les peticions passen per un servidor d’IA. Només ix a internet per al que ho necessita, com l’oratge, els mapes o les cerques.',
+        en: 'It transcribes, thinks and speaks on the machine itself: neither your voice nor your requests go through an AI server. It only goes online when needed, such as for weather, maps or searches.',
       },
     },
     {
       title: { es: 'Sale del notch', val: 'Ix del notch', en: 'Comes out of the notch' },
       text: {
-        es: 'Al activarlo, el notch se despliega: escribe tu frase según la dices, unas ondas siguen la voz y la respuesta se lee mientras suena. Se habla con una tecla o con «Oye, asistente», y también se le puede escribir.',
-        val: 'En activar-lo, el notch es desplega: escriu la teua frase mentre la dius, unes ones seguixen la veu i la resposta es llig mentre sona. Se li parla amb una tecla o amb «Oye, asistente», i també se li pot escriure.',
-        en: 'When activated, the notch unfolds: it writes your sentence as you say it, waves follow the voice and you can read the answer while it plays. Talk to it with a key or “Oye, asistente”, or type instead.',
+        es: 'Al activarlo, el notch se despliega: escribe tu frase según la dices, unas ondas siguen la voz y la respuesta se lee mientras suena. Se habla con una tecla o llamándolo, y también se le puede escribir.',
+        val: 'En activar-lo, el notch es desplega: escriu la teua frase mentre la dius, unes ones seguixen la veu i la resposta es llig mentre sona. Se li parla amb una tecla o cridant-lo, i també se li pot escriure.',
+        en: 'When activated, the notch unfolds: it writes your sentence as you say it, waves follow the voice and you can read the answer while it plays. Talk to it with a key or by calling it, or type instead.',
+      },
+    },
+    {
+      title: { es: 'Una conversación, no órdenes sueltas', val: 'Una conversa, no ordes soltes', en: 'A conversation, not one-off commands' },
+      text: {
+        es: 'Al contestar deja el micro abierto unos segundos: se puede seguir hablando sin volver a llamarlo, o cortarlo a media frase. Distingue lo que dices de su propia voz y atiende por el nombre que le pongas.',
+        val: 'En contestar deixa el micro obert uns segons: es pot continuar parlant sense tornar a cridar-lo, o tallar-lo a mitja frase. Distingix el que dius de la seua pròpia veu i atén pel nom que li poses.',
+        en: 'After answering it keeps the mic open for a few seconds, so you can carry on without calling it again, or cut it off mid-sentence. It tells your words from its own voice and answers to the name you give it.',
+      },
+    },
+    {
+      title: { es: 'Contesta con fuentes', val: 'Contesta amb fonts', en: 'Answers from sources' },
+      text: {
+        es: 'Las preguntas de saber se responden leyendo antes la Wikipedia y titulares; la Constitución, con su texto literal. Los nombres y cifras que no aparecen en lo leído se vuelven a buscar, y si no salen, avisa.',
+        val: 'Les preguntes de saber es responen llegint abans la Viquipèdia i titulars; la Constitució, amb el seu text literal. Els noms i xifres que no apareixen en el que ha llegit es tornen a buscar, i si no ixen, avisa.',
+        en: 'It reads Wikipedia and headlines before answering knowledge questions, and the literal text for the Spanish Constitution. Names and figures missing from what it read are searched again, and it warns you if they never turn up.',
       },
     },
     {
@@ -61,6 +77,14 @@ export const asistenteDetail: ProjectDetail = {
         es: 'Habla castellano con Pocket TTS generado en el Mac, con ocho voces a elegir. Ninguna función exige claves de API ni cuentas de desarrollador, y admite órdenes propias con un fichero JSON.',
         val: 'Parla castellà amb Pocket TTS generat en el Mac, amb huit veus a triar. Cap funció exigix claus d’API ni comptes de desenvolupador, i admet ordes pròpies amb un fitxer JSON.',
         en: 'It speaks Spanish with Pocket TTS generated on the Mac, with eight voices to choose from. No feature requires API keys or developer accounts, and you can add your own commands with a JSON file.',
+      },
+    },
+    {
+      title: { es: 'Los fallos se vuelven pruebas', val: 'Les fallades es tornen proves', en: 'Failures become tests' },
+      text: {
+        es: '«Esto ha ido mal» guarda en el Mac la pregunta, la respuesta y sus fuentes, y el audio solo si lo activas. Con lo que ha fallado hay una batería de pruebas que se repasa antes de cada versión.',
+        val: '«Esto ha ido mal» guarda en el Mac la pregunta, la resposta i les seues fonts, i l’àudio només si l’actives. Amb el que ha fallat hi ha una bateria de proves que es repassa abans de cada versió.',
+        en: '“Esto ha ido mal” (that went wrong) saves the question, answer and sources on the Mac, plus the audio only if you turn that on. Past failures form a test suite that is run before every version.',
       },
     },
   ],
