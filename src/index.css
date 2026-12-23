@@ -739,6 +739,7 @@ a:hover { color: var(--accent-hover); }
 @media (max-width: 760px) {
   .demos, .options { grid-template-columns: minmax(0, 1fr); }
   .features, .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots .shot-wide button { padding: 0.4rem; }
 }
 @media (max-width: 480px) {
   .features { grid-template-columns: minmax(0, 1fr); }

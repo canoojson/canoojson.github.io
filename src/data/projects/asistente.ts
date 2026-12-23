@@ -5,8 +5,8 @@ const dir = '/projects/asistente'
 // La isla real de la app, dibujada con frases de ejemplo sobre un fondo neutro
 const isla = (nombre: string, caption: Media['caption']): Media => ({
   src: `${dir}/${nombre}.webp`,
-  width: 1520,
-  height: 460,
+  width: 1080,
+  height: 270,
   caption,
 })
 
