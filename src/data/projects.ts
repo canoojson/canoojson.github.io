@@ -1,5 +1,6 @@
 import type { Lang } from '../i18n/ui'
 import { airpodsDetail } from './projects/airpods.ts'
+import { asistenteDetail } from './projects/asistente.ts'
 import { finanzasDetail } from './projects/finanzas.ts'
 import { mouteDetail } from './projects/moute.ts'
 import { reparaticDetail } from './projects/reparatic.ts'
@@ -92,6 +93,19 @@ export const projects: Project[] = [
     privateRepo: 'personal',
     url: 'https://moute.canoojson.dev',
     detail: mouteDetail,
+  },
+  {
+    slug: 'asistente',
+    name: 'Asistente',
+    repo: 'Asistente',
+    tech: ['Swift', 'SwiftUI', 'Foundation Models', 'MLX', 'Qwen3', 'SpeechAnalyzer', 'Pocket TTS', 'EventKit', 'MapKit'],
+    summary: {
+      es: 'Un asistente de voz para el Mac que sustituye a Siri y funciona en local: sale del notch, entiende varias órdenes en una frase, maneja apps, música y agenda, y contesta con voz neuronal.',
+      val: 'Un assistent de veu per al Mac que substituïx Siri i funciona en local: ix del notch, entén diverses ordes en una frase, maneja aplicacions, música i agenda, i contesta amb veu neuronal.',
+      en: 'A voice assistant for the Mac that replaces Siri and runs locally: it comes out of the notch, understands several commands in one sentence, controls apps, music and calendar, and answers with a neural voice.',
+    },
+    images: ['/projects/asistente/portada.webp'],
+    detail: asistenteDetail,
   },
   {
     slug: 'airpods-linux',
