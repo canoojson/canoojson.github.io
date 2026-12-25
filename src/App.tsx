@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { fallbackLang, isLang, langFromTag, locales } from './i18n/ui'
 import { Home } from './pages/Home'
 import { NotFound } from './pages/NotFound'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { ProjectPage } from './pages/ProjectPage'
 
 // el manual (y su conversor de Markdown) solo se descarga al abrirlo
@@ -25,7 +26,6 @@ function LangGuard() {
   useEffect(() => {
     if (isLang(lang)) document.documentElement.lang = locales[lang]
   }, [lang])
-  if (!isLang(lang)) return <Navigate to={`/${preferredLang()}`} replace />
   return <Layout />
 }
 
@@ -43,6 +43,7 @@ export default function App() {
             </Suspense>
           }
         />
+        <Route path="privacy" element={<PrivacyPage />} />
         <Route path=":section?" element={<Home />} />
         <Route path="*" element={<NotFound />} />
       </Route>

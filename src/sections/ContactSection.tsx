@@ -1,8 +1,9 @@
+import { Link } from 'react-router'
 import { profile } from '../data/profile'
 import { useLang } from '../i18n/useLang'
 
 export function ContactSection() {
-  const { t } = useLang()
+  const { lang, t } = useLang()
   return (
     <>
       <h2 className="section-title reveal">{t('contact.title')}</h2>
@@ -14,6 +15,9 @@ export function ContactSection() {
           </a>
         ))}
       </div>
+      <p className="reveal privacy-link">
+        <Link to={`/${lang}/privacy`}>{t('privacy.title')}</Link>
+      </p>
     </>
   )
 }

@@ -86,6 +86,9 @@ export const ui = {
     'theme.light': 'Claro',
     'theme.dark': 'Oscuro',
     'notFound.title': 'Página no encontrada',
+    'meta.description': 'Portfolio de Sergio Cano, desarrollador fullstack en Valencia: apps de iPhone y Android, webs, escritorio y Linux.',
+    'privacy.title': 'Privacidad',
+    'privacy.description': 'Qué datos usa canoojson.dev: ninguno propio, y qué servicios externos intervienen.',
   },
   val: {
     'nav.home': 'Inici',
@@ -154,6 +157,9 @@ export const ui = {
     'theme.light': 'Clar',
     'theme.dark': 'Fosc',
     'notFound.title': 'Pàgina no trobada',
+    'meta.description': 'Portfolio de Sergio Cano, desenvolupador fullstack a València: aplicacions d’iPhone i Android, webs, escriptori i Linux.',
+    'privacy.title': 'Privacitat',
+    'privacy.description': 'Quines dades usa canoojson.dev: cap de pròpia, i quins serveis externs intervenen.',
   },
   en: {
     'nav.home': 'Home',
@@ -222,6 +228,9 @@ export const ui = {
     'theme.light': 'Light',
     'theme.dark': 'Dark',
     'notFound.title': 'Page not found',
+    'meta.description': 'Portfolio of Sergio Cano, full-stack developer in Valencia, Spain: iPhone and Android apps, websites, desktop and Linux.',
+    'privacy.title': 'Privacy',
+    'privacy.description': 'What data canoojson.dev uses: none of its own, and which external services are involved.',
   },
 } as const
 

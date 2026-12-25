@@ -25,9 +25,13 @@ const content: Record<SectionId, ReactNode> = {
  */
 export function Home() {
   const { section } = useParams()
+  // aparte: los efectos de la página única necesitan sus secciones en el documento
+  return section === undefined || isSection(section) ? <SinglePage current={section ?? 'home'} /> : <NotFound />
+}
+
+function SinglePage({ current }: { current: SectionId }) {
   const { lang } = useLang()
   const navigate = useNavigate()
-  const current: SectionId | undefined = section === undefined ? 'home' : isSection(section) ? section : undefined
 
   const currentRef = useRef(current)
   const fromScroll = useRef<SectionId | null>(null)
@@ -40,7 +44,6 @@ export function Home() {
   // URL → scroll
   useEffect(() => {
     currentRef.current = current
-    if (!current) return
     if (fromScroll.current === current) {
       fromScroll.current = null
       return
@@ -77,8 +80,6 @@ export function Home() {
     document.querySelectorAll('.snap-section').forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [])
-
-  if (!current) return <NotFound />
 
   return (
     <>

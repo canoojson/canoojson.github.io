@@ -1,16 +1,25 @@
-import type { ReactNode } from 'react'
-import { Link, Outlet } from 'react-router'
+import { useEffect, type ReactNode } from 'react'
+import { Link, Outlet, useLocation, useParams } from 'react-router'
+import { isLang } from '../i18n/ui'
 import { useLang } from '../i18n/useLang'
+import { metaFor } from '../meta'
+import { NotFound } from '../pages/NotFound'
 import { DotNav } from './DotNav'
 import { Settings } from './Settings'
 
 export function Layout() {
+  const { pathname } = useLocation()
+  const { lang } = useParams()
+  useEffect(() => {
+    document.title = metaFor(pathname).title
+  }, [pathname])
+
   return (
     <>
       <Settings />
       <DotNav />
       <main className="container">
-        <Outlet />
+        {isLang(lang) ? <Outlet /> : <NotFound />}
       </main>
     </>
   )

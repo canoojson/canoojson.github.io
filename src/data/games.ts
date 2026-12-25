@@ -1,10 +1,9 @@
 // Juegos favoritos: portadas y fichas de la tienda de Steam
 const header = (appId: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/header.jpg`
 
-// arte de la biblioteca de Steam: sin el título encima
-const hero = (appId: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/library_hero.jpg`
-// logotipo original del juego, con fondo transparente
-const logo = (appId: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appId}/logo.png`
+// arte de la biblioteca de Steam (sin el título) y logotipo de cada juego, comprimidos en public/games
+const hero = (appId: number) => `/games/${appId}-hero.webp`
+const logo = (appId: number) => `/games/${appId}-logo.webp`
 
 export interface Game {
   name: string
